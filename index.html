@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-posta Phishing Analizörü</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="top-title">E-posta Phishing Analizörü</div>
+    <div class="top-sub">E-postayı yazın veya yapıştırın — sistem otomatik analiz eder</div>
+  </div>
+
+  <div class="grid">
+
+    <div class="panel">
+      <div class="plabel">E-posta içeriği</div>
+      <div class="input-wrap">
+        <div>
+          <div class="field-label">Gönderen adresi</div>
+          <input type="text" id="sender-addr"
+                 placeholder="ornek: destek@banka-com.xyz"
+                 oninput="analyze()">
+        </div>
+        <div>
+          <div class="field-label">Konu</div>
+          <input type="text" id="subject"
+                 placeholder="E-posta konusu"
+                 oninput="analyze()">
+        </div>
+        <div>
+          <div class="field-label">Mesaj</div>
+          <textarea id="body"
+                    placeholder="E-posta metnini buraya yazın veya yapıştırın..."
+                    oninput="analyze()"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="plabel">Risk skoru</div>
+      <div class="score-display">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="50"
+              fill="none" stroke-width="8" stroke="var(--track)"/>
+            <circle cx="60" cy="60" r="50"
+              fill="none" stroke-width="8"
+              stroke-dasharray="314.2"
+              stroke-dashoffset="314.2"
+              stroke-linecap="round"
+              transform="rotate(-90 60 60)"
+              id="arc"/>
+          </svg>
+          <div class="score-num">
+            <span class="score-n" id="score-n">—</span>
+            <span class="score-of">/ 100</span>
+          </div>
+        </div>
+        <div class="verdict" id="verdict">E-posta girin</div>
+        <div class="verdict-sub" id="verdict-sub">
+          Analiz başlamak için sol tarafa e-posta içeriği yazın.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="metrics-row">
+    <div class="metric">
+      <div class="metric-label">Aciliyet / Baskı</div>
+      <div class="metric-bar-bg">
+        <div class="metric-bar-fill" id="bar-urgency" style="background:#E24B4A"></div>
+      </div>
+      <div class="metric-val" id="val-urgency">0 / 100</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Link yoğunluğu</div>
+      <div class="metric-bar-bg">
+        <div class="metric-bar-fill" id="bar-links" style="background:#378ADD"></div>
+      </div>
+      <div class="metric-val" id="val-links">0 link</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Gönderici riski</div>
+      <div class="metric-bar-bg">
+        <div class="metric-bar-fill" id="bar-sender" style="background:#D85A30"></div>
+      </div>
+      <div class="metric-val" id="val-sender">0 / 100</div>
+    </div>
+  </div>
+
+  <div class="signals-panel">
+    <div class="plabel">Tespit edilen sinyaller</div>
+    <div id="signals">
+      <div class="empty">Henüz analiz yapılmadı.</div>
+    </div>
+  </div>
+
+  <div class="highlight-panel">
+    <div class="plabel">Riskli ifadeler</div>
+    <div class="highlight-text" id="highlight-text">
+      <span class="placeholder-text">
+        Analiz sonrası riskli kelimeler burada işaretlenir.
+      </span>
+    </div>
+  </div>
+
+</div>
+<script src="fuzzy.js"></script>
+</body>
+</html>

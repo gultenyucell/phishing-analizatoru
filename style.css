@@ -1,0 +1,278 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f5f5f3;
+  color: #1a1a18;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+}
+
+:root {
+  --track: #ebebeb;
+}
+
+.wrap {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* ── Başlık ── */
+.top {
+  margin-bottom: 1.5rem;
+}
+.top-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+}
+.top-sub {
+  font-size: 13px;
+  color: #888;
+  margin-top: 3px;
+}
+
+/* ── Panel ── */
+.panel {
+  background: #fff;
+  border: 1px solid #e5e5e0;
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+.plabel {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 1rem;
+}
+
+/* ── Ana grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* ── Form elemanları ── */
+.input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.field-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 9px 11px;
+  font-size: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fafaf8;
+  color: #111;
+  outline: none;
+  transition: border-color .15s;
+}
+input[type="text"]:focus {
+  border-color: #999;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px 11px;
+  font-size: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fafaf8;
+  color: #111;
+  resize: vertical;
+  min-height: 170px;
+  outline: none;
+  line-height: 1.6;
+  font-family: inherit;
+  transition: border-color .15s;
+}
+textarea:focus {
+  border-color: #999;
+}
+
+/* ── Skor göstergesi ── */
+.score-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 230px;
+  gap: 10px;
+}
+.ring-wrap {
+  position: relative;
+  width: 130px;
+  height: 130px;
+}
+.ring-wrap svg {
+  width: 130px;
+  height: 130px;
+}
+
+#arc {
+  transition: stroke-dashoffset .8s cubic-bezier(.4,0,.2,1), stroke .5s;
+}
+
+.score-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.score-n {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  transition: color .4s;
+}
+.score-of {
+  font-size: 12px;
+  color: #bbb;
+  margin-top: 2px;
+}
+.verdict {
+  font-size: 15px;
+  font-weight: 600;
+  transition: color .4s;
+}
+.verdict-sub {
+  font-size: 12px;
+  color: #888;
+  text-align: center;
+  max-width: 180px;
+  line-height: 1.6;
+}
+
+/* ── Metrik barlar ── */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.metric {
+  background: #fff;
+  border: 1px solid #e5e5e0;
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+.metric-label {
+  font-size: 11px;
+  color: #999;
+  margin-bottom: 7px;
+}
+.metric-bar-bg {
+  height: 4px;
+  background: #ebebeb;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.metric-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  width: 0%;
+  transition: width .6s cubic-bezier(.4,0,.2,1);
+}
+.metric-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ── Sinyaller ── */
+.signals-panel {
+  background: #fff;
+  border: 1px solid #e5e5e0;
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-bottom: 14px;
+}
+.sig-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0f0ee;
+}
+.sig-row:last-child {
+  border-bottom: none;
+}
+.sig-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+.sig-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 3px;
+}
+.sig-desc {
+  font-size: 12px;
+  color: #777;
+  line-height: 1.5;
+}
+.empty {
+  font-size: 13px;
+  color: #bbb;
+  padding: 6px 0;
+}
+
+/* ── Vurgulama paneli ── */
+.highlight-panel {
+  background: #fff;
+  border: 1px solid #e5e5e0;
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+.highlight-text {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #555;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+.placeholder-text {
+  color: #bbb;
+}
+
+.hl-danger {
+  background: #FCEBEB;
+  color: #A32D2D;
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+.hl-warn {
+  background: #FAEEDA;
+  color: #854F0B;
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .metrics-row { grid-template-columns: 1fr; }
+}
